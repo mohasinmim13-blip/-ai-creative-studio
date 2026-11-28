@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <title>CanvasAI — Image & SVG Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>canvas<span class="brand-ai">AI</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#"><span>◈</span> Image Studio</a>
+        <a class="nav-item" href="#vector-panel"><span>◇</span> SVG Creator</a>
+      </nav>
+      <div class="side-card">
+        <div class="side-card-icon">✧</div>
+        <strong>Make something<br>remarkable.</strong>
+        <p>Turn your ideas into beautiful visuals.</p>
+      </div>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Studio ready <span class="version">v1.0</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">CREATIVE WORKSPACE</div><h1>Image Studio</h1></div>
+        <div class="top-actions"><span class="api-status"><i></i> AI connection depends on server setup</span><button class="help-button" id="helpBtn">Help</button></div>
+      </header>
+
+      <section class="intro">
+        <div><div class="eyebrow accent">YOUR IDEAS, BEAUTIFULLY MADE</div><h2>Create beyond<br><em>the ordinary.</em></h2><p>Describe your idea, choose a direction, and create a visual starting point.</p></div>
+        <div class="intro-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="spark">✦</div><div class="art-caption">IMAGINE · CREATE · EXPORT</div></div>
+      </section>
+
+      <section class="studio-grid">
+        <div class="panel prompt-panel">
+          <div class="panel-heading"><div><span class="step">01</span><h3>Describe your image</h3></div><span class="subtle">Be as descriptive as you like</span></div>
+          <label class="field-label" for="prompt">YOUR PROMPT</label>
+          <textarea id="prompt" maxlength="1800" placeholder="A cinematic winter cabin in a snowy pine forest, warm golden light glowing through the windows, dreamy atmosphere, highly detailed..."></textarea>
+          <div class="prompt-footer"><span id="charCount">0 / 1800</span><button class="text-button" id="sampleBtn">✧ Try an example</button></div>
+          <div class="settings-row">
+            <div class="setting"><label for="style">VISUAL STYLE</label><select id="style"><option value="Professional digital artwork">Professional</option><option value="Photorealistic photography">Photorealistic</option><option value="Watercolor illustration">Watercolor</option><option value="Vintage storybook illustration">Vintage storybook</option><option value="Minimal vector art">Minimal vector</option><option value="3D render">3D render</option></select></div>
+            <div class="setting"><label for="ratio">ASPECT RATIO</label><select id="ratio"><option value="1:1">Square · 1:1</option><option value="16:9">Landscape · 16:9</option><option value="9:16">Portrait · 9:16</option><option value="4:5">Social · 4:5</option><option value="3:2">Photo · 3:2</option></select></div>
+          </div>
+          <button class="primary-button" id="generateBtn"><span>✦</span> Generate image <span class="button-arrow">→</span></button>
+          <p class="fine-print">AI image generation requires a working server and a configured provider API key. This page never stores your secret key.</p>
+          <div class="notice" id="notice" role="status" aria-live="polite">Ready when you are. Enter a prompt to begin.</div>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="panel-heading"><div><span class="step">02</span><h3>Your canvas</h3></div><span class="subtle" id="previewMeta">Preview area</span></div>
+          <div class="preview-stage" id="previewStage">
+            <div class="empty-state" id="emptyState"><div class="empty-icon">✧</div><strong>Your next idea starts here</strong><span>Your generated image will appear in this space.</span><small>PNG · JPG · SVG exports</small></div>
+            <img id="resultImage" alt="Generated artwork preview" hidden>
+            <div id="svgPreview" class="svg-preview" hidden></div>
+            <div class="loading-state" id="loadingState" hidden><div class="loader"></div><strong>Creating your visual...</strong><span>Please wait while the server responds.</span></div>
+          </div>
+          <div class="export-row"><span class="export-label">EXPORT</span><button class="export-button" id="pngBtn" disabled>↓ PNG</button><button class="export-button" id="jpgBtn" disabled>↓ JPG</button><button class="export-button" id="svgBtn" disabled>↓ SVG</button></div>
+        </div>
+      </section>
+
+      <section class="panel vector-panel" id="vector-panel">
+        <div class="panel-heading"><div><span class="step">03</span><h3>Quick SVG creator</h3></div><span class="subtle">Editable vector artwork · scales without pixelation</span></div>
+        <div class="vector-grid">
+          <div class="vector-controls">
+            <label class="field-label" for="svgTitle">MAIN TEXT</label><input id="svgTitle" type="text" maxlength="36" value="CREATE SOMETHING">
+            <label class="field-label" for="svgSubtitle">SMALL TEXT</label><input id="svgSubtitle" type="text" maxlength="60" value="A little idea can become something beautiful">
+            <div class="settings-row">
+              <div class="setting"><label for="bgColor">BACKGROUND</label><input class="color-input" type="color" id="bgColor" value="#151b31"></div>
+              <div class="setting"><label for="textColor">TEXT COLOR</label><input class="color-input" type="color" id="textColor" value="#fff4df"></div>
+            </div>
+            <button class="secondary-button" id="makeSvgBtn">✧ Create SVG design</button>
+          </div>
+          <div class="vector-preview" id="vectorPreview"><div class="vector-placeholder">Your vector design will appear here.</div></div>
+        </div>
+      </section>
+      <footer>CANVASAI STUDIO <span>Designed for ideas worth sharing.</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="helpModal" hidden><div class="modal"><button class="modal-close" id="closeHelp">×</button><div class="eyebrow accent">QUICK GUIDE</div><h3>How this studio works</h3><p><b>AI Image:</b> The Generate button sends your prompt to <code>/api/generate</code>. Your server must connect to an image-generation provider. A static HTML page cannot generate AI images by itself.</p><p><b>SVG Creator:</b> Make a simple editable vector poster directly in your browser, then export it as SVG, PNG or JPG.</p><p><b>Privacy:</b> Never paste a private provider API key into this page or into public JavaScript.</p></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
